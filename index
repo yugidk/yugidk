@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yug • Socials</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    :root {
+      --bg-light: #f5f5f7;
+      --bg-dark: #0e0e12;
+      --text-light: #111113;
+      --text-dark: #f5f7fb;
+      --card-light: #ffffff;
+      --card-dark: #17171d;
+      --muted-light: #8e8e93;
+      --muted-dark: #b3b3b8;
+      --shadow: rgba(0,0,0,0.28);
+      --ring: rgba(106, 90, 249, 0.5);
+      --accent-grad: linear-gradient(135deg, #ff4d6d, #6a5af9 50%, #00c6ff);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-dark);
+      min-height: 100svh;
+      transition: background 0.5s ease, color 0.5s ease;
+      overflow-x: hidden;
+    }
+
+    body.light-mode { background: var(--bg-light); color: var(--text-light); }
+
+    /* Animated gradient aura */
+    body::before {
+      content: "";
+      position: fixed; inset: 0; z-index: -1;
+      background: linear-gradient(120deg, #ff4d6d, #6a5af9, #00c6ff);
+      background-size: 300% 300%;
+      animation: gradientShift 14s ease infinite;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    @keyframes gradientShift { 0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%} }
+
+    /* Floating particle canvas */
+    #bg { position: fixed; inset: 0; z-index: -2; pointer-events: none; }
+
+    /* Page container */
+    .wrap { width: 100%; max-width: 980px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 32px) 72px; }
+
+    /* Toggle */
+    .toggle {
+      position: fixed; top: 18px; right: 18px; z-index: 10;
+      background: var(--card-dark); color: var(--text-dark);
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 10px 14px; border-radius: 999px; cursor: pointer; font-size: 0.95rem;
+      box-shadow: 0 6px 18px var(--shadow);
+      transition: transform .2s ease, background .3s ease, color .3s ease;
+    }
+    body.light-mode .toggle { background: var(--card-light); color: var(--text-light); border-color: rgba(0,0,0,0.06); }
+    .toggle:hover { transform: translateY(-1px); }
+
+    /* Hero card */
+    .card {
+      background: var(--card-dark);
+      color: inherit;
+      padding: clamp(20px, 4vw, 36px);
+      border-radius: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: background .4s ease, border-color .4s ease;
+      backdrop-filter: saturate(130%) blur(6px);
+    }
+    body.light-mode .card { background: var(--card-light); border-color: rgba(0,0,0,0.06); }
+
+    .hero { display: grid; gap: 16px; place-items: center; text-align: center; }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.9rem; opacity: .9;
+    }
+    body.light-mode .chip { background: rgba(0,0,0,0.03); border-color: rgba(0,0,0,0.06); }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin: 6px 0 4px;
+      font-weight: 600; letter-spacing: -0.02em;
+      background: var(--accent-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: fadeDown 1s ease both;
+    }
+
+    .bio {
+      font-size: clamp(1rem, 2.8vw, 1.15rem);
+      line-height: 1.6; max-width: 40ch; margin: 8px auto 18px;
+      color: inherit; opacity: .85;
+    }
+
+    .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 10px; width: 100%; }
+    .btn {
+      text-decoration: none; display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+      padding: 12px 18px; border-radius: 14px; font-weight: 500;
+      background: var(--accent-grad); color: #fff;
+      box-shadow: 0 12px 28px rgba(0,0,0,.35), 0 0 0 0 var(--ring);
+      transform: translateZ(0);
+      transition: transform .25s ease, box-shadow .35s ease;
+    }
+    .btn:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 0 8px var(--ring); }
+
+    /* Sections */
+    section { margin-top: clamp(18px, 5vw, 28px); }
+    .section-title { font-size: 0.95rem; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin: 0 0 12px 4px; }
+
+    /* Favorites */
+    .fav-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .fav-card {
+      position: relative; overflow: hidden; border-radius: 18px; padding: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 14px 30px rgba(0,0,0,.35);
+      transition: transform .25s ease, box-shadow .35s ease, border-color .35s ease;
+    }
+    body.light-mode .fav-card { background: linear-gradient(180deg, rgba(0,0,0,0.03), rgba(0,0,0,0.01)); border-color: rgba(0,0,0,0.06); }
+    .fav-card:hover { transform: translateY(-6px); box-shadow: 0 20px 44px rgba(0,0,0,.45); }
+    .fav-emoji { font-size: 1.3rem; opacity: .85; }
+    .fav-title { margin: 8px 0 6px; font-weight: 600; }
+    .fav-text { margin: 0; opacity: .85; line-height: 1.5; }
+    .glow { position: absolute; inset: -40%; background: var(--accent-grad); filter: blur(50px); opacity: .15; z-index: -1; }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    /* Footer */
+    footer { text-align: center; opacity: .7; margin: 28px 0 6px; font-size: .9rem; }
+
+    /* Custom cursor */
+    .cursor { position: fixed; top: 0; left: 0; width: 14px; height: 14px; border-radius: 50%; pointer-events: none; z-index: 20; transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 0 var(--ring); background: #fff; mix-blend-mode: difference; opacity: .9; transition: width .15s ease, height .15s ease; }
+    body.light-mode .cursor { background: #000; mix-blend-mode: difference; }
+    .btn:hover ~ .cursor, a:hover ~ .cursor { width: 20px; height: 20px; }
+
+    @media (max-width: 640px) {
+      .wrap { padding-bottom: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <button class="toggle" id="modeToggle" aria-label="Toggle dark / light">🌙</button>
+  <div class="wrap">
+
+    <!-- HERO -->
+    <section class="card hero reveal show">
+      <span class="chip">@yug.idk</span>
+      <h1>Yug</h1>
+      <p class="bio" id="bio"></p>
+      <div class="links">
+        <a class="btn" href="https://instagram.com/yug.idk" target="_blank" rel="noreferrer">Instagram</a>
+        <a class="btn" href="mailto:yugbalodia160@gmail.com">Email</a>
+      </div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section class="reveal">
+      <div class="section-title">Favorites</div>
+      <div class="fav-grid">
+        <div class="fav-card">
+          <div class="glow"></div>
+          <div class="fav-emoji">🎶</div>
+          <div class="fav-title">Song</div>
+          <p class="fav-text"><iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5O9jxRlG72h1sYxtqWwUcF?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></p>
+        </div>
+        <div class="fav-card">
+          <div class="glow"></div>
+          <div class="fav-emoji">✨</div>
+          <div class="fav-title">Quote</div>
+          <p class="fav-text">“You’ve gotta dance like there’s nobody watching, Love like you’ll never be hurt, Sing like there’s nobody listening, And live like it’s heaven on earth.” — <em>William Purkey</em></p>
+        </div>
+        <div class="fav-card">
+          <div class="glow"></div>
+          <div class="fav-emoji">🎮</div>
+          <div class="fav-title">Game</div>
+          <p class="fav-text">Red Dead Redemption 2</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  <footer>© 2025 Yug — chasing simple things</footer>
+
+  <div class="cursor" id="cursor"></div>
+
+  <script>
+    // ---- Light/Dark Mode (persist) ----
+    const toggle = document.getElementById('modeToggle');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const saved = localStorage.getItem('mode');
+    if ((saved === 'light') || (!saved && !prefersDark)) document.body.classList.add('light-mode');
+    toggle.textContent = document.body.classList.contains('light-mode') ? '☀️' : '🌙';
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      localStorage.setItem('mode', document.body.classList.contains('light-mode') ? 'light' : 'dark');
+      toggle.textContent = document.body.classList.contains('light-mode') ? '☀️' : '🌙';
+      setParticlePalette();
+    });
+
+    // ---- Typing bio effect ----
+    const bioText = `in my head.😶‍🌫️\nchasing simple things.\nidk. 😉`;
+    const bioEl = document.getElementById('bio');
+    let i = 0;
+    (function type(){
+      bioEl.innerHTML = bioText.slice(0, i).replace(/\n/g, '<br>');
+      i++;
+      if (i <= bioText.length) setTimeout(type, 28);
+    })();
+
+    // ---- Reveal on scroll ----
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }});
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+
+    // ---- Custom cursor follower ----
+    const cursor = document.getElementById('cursor');
+    let cx = window.innerWidth / 2, cy = window.innerHeight / 2; // displayed
+    let tx = cx, ty = cy; // target
+    window.addEventListener('mousemove', (e)=>{ tx = e.clientX; ty = e.clientY; });
+    function animateCursor(){
+      cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+      cursor.style.transform = `translate(${cx}px, ${cy}px)`;
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // ---- Particles ----
+    const canvas = document.getElementById('bg');
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [], palette = [];
+
+    function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resize); resize();
+
+    function setParticlePalette(){
+      const light = document.body.classList.contains('light-mode');
+      palette = light
+        ? ['#ff7a90', '#7d74ff', '#00c6ff', '#11111310']
+        : ['#ff4d6d', '#6a5af9', '#00c6ff', '#ffffff10'];
+    }
+    setParticlePalette();
+
+    function spawn(){
+      const count = Math.min(90, Math.floor((W*H)/18000));
+      particles = Array.from({length: count}, ()=>({
+        x: Math.random()*W,
+        y: Math.random()*H,
+        vx: (Math.random()-.5)*0.4,
+        vy: (Math.random()-.5)*0.4,
+        r: Math.random()*1.8 + 0.6,
+        c: palette[Math.floor(Math.random()*(palette.length-1))]
+      }));
+    }
+    spawn();
+
+    function step(){
+      ctx.clearRect(0,0,W,H);
+      for (const p of particles){
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -10) p.x = W+10; if (p.x > W+10) p.x = -10;
+        if (p.y < -10) p.y = H+10; if (p.y > H+10) p.y = -10;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = p.c; ctx.fill();
+      }
+      // soft linking lines
+      for (let i=0;i<particles.length;i++){
+        for (let j=i+1;j<particles.length;j++){
+          const a = particles[i], b = particles[j];
+          const dx=a.x-b.x, dy=a.y-b.y, d=dx*dx+dy*dy;
+          if (d < 14000){
+            ctx.globalAlpha = 0.06;
+            ctx.strokeStyle = palette[3];
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+        }
+      }
+      requestAnimationFrame(step);
+    }
+    step();
+
+    // Recolor + respawn particles on theme change
+    const mo = new MutationObserver(()=>{ setParticlePalette(); spawn(); });
+    mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  </script>
+</body>
+</html>
